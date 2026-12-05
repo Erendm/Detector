@@ -1,0 +1,25 @@
+Category,Strategy,Budget_Ratio (%),Queried_Images,Added_Normal_Images,Holdout_Image_AUROC (%),Holdout_Pixel_AUROC (%)
+bottle,Uncertainty Sampling,0,0,0,99.52,97.74
+bottle,Random Sampling,0,0,0,99.52,97.74
+bottle,Uncertainty Sampling,10,5,2,100.0,97.89
+bottle,Random Sampling,10,5,1,99.52,97.75
+bottle,Uncertainty Sampling,25,12,4,100.0,97.93
+bottle,Random Sampling,25,12,3,100.0,97.91
+bottle,Uncertainty Sampling,40,20,4,100.0,97.93
+bottle,Random Sampling,40,20,7,100.0,97.92
+metal_nut,Uncertainty Sampling,0,0,0,99.4,97.61
+metal_nut,Random Sampling,0,0,0,99.4,97.61
+metal_nut,Uncertainty Sampling,10,7,1,99.7,97.61
+metal_nut,Random Sampling,10,7,2,99.7,97.6
+metal_nut,Uncertainty Sampling,25,17,2,99.7,97.62
+metal_nut,Random Sampling,25,17,3,100.0,97.65
+metal_nut,Uncertainty Sampling,40,28,6,100.0,97.63
+metal_nut,Random Sampling,40,28,3,99.7,97.56
+capsule,Uncertainty Sampling,0,0,0,77.78,90.9
+capsule,Random Sampling,0,0,0,77.78,90.9
+capsule,Uncertainty Sampling,10,8,1,80.81,91.64
+capsule,Random Sampling,10,8,1,86.11,90.97
+capsule,Uncertainty Sampling,25,20,3,88.13,91.84
+capsule,Random Sampling,25,20,5,85.1,96.57
+capsule,Uncertainty Sampling,40,32,5,89.9,95.48
+capsule,Random Sampling,40,32,7,86.62,96.68

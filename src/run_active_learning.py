@@ -1,5 +1,7 @@
 import os
+import stat
 import shutil
+import tempfile
 import numpy as np
 import pandas as pd
 import torch
@@ -11,16 +13,25 @@ from anomalib.engine import Engine
 CATEGORIES = ["bottle", "metal_nut", "capsule"]
 CLEAN_ROOT = os.path.join("data", "mvtec")
 AL_ROOT = os.path.join("data", "mvtec_al")
-WORK_ROOT = os.path.join("data", "temp_al_work")
+WORK_ROOT = os.path.join(tempfile.gettempdir(), "patchcore_al_work")
 RESULTS_DIR = "results"
 BUDGET_RATIOS = [0.10, 0.25, 0.40]
 RANDOM_SEED = 42
 
 
+def remove_readonly(func, path, exc_info):
+    os.chmod(path, stat.S_IWRITE)
+    func(path)
+
+
+def safe_rmtree(folder_path):
+    if os.path.exists(folder_path):
+        shutil.rmtree(folder_path, onerror=remove_readonly)
+
+
 def prepare_work_dir(category, queried_good_paths, test_source_folder):
     cat_work_dir = os.path.join(WORK_ROOT, category)
-    if os.path.exists(cat_work_dir):
-        shutil.rmtree(cat_work_dir)
+    safe_rmtree(cat_work_dir)
 
     train_good_dst = os.path.join(cat_work_dir, "train", "good")
     os.makedirs(train_good_dst, exist_ok=True)
@@ -42,7 +53,20 @@ def prepare_work_dir(category, queried_good_paths, test_source_folder):
     gt_src = os.path.join(CLEAN_ROOT, category, "ground_truth")
     gt_dst = os.path.join(cat_work_dir, "ground_truth")
     if os.path.exists(gt_src):
-        shutil.copytree(gt_src, gt_dst)
+        for defect_type in os.listdir(test_dst):
+            if defect_type == "good":
+                continue
+            defect_test_dir = os.path.join(test_dst, defect_type)
+            if not os.path.isdir(defect_test_dir):
+                continue
+            defect_gt_dst = os.path.join(gt_dst, defect_type)
+            os.makedirs(defect_gt_dst, exist_ok=True)
+            for fname in os.listdir(defect_test_dir):
+                stem = os.path.splitext(fname)[0]
+                mask_name = f"{stem}_mask.png"
+                src_mask = os.path.join(gt_src, defect_type, mask_name)
+                if os.path.exists(src_mask):
+                    shutil.copy2(src_mask, os.path.join(defect_gt_dst, mask_name))
 
 
 def train_and_evaluate(category, queried_good_paths):
@@ -197,8 +221,7 @@ def main():
     for category in CATEGORIES:
         all_rows.extend(run_category_experiment(category))
 
-    if os.path.exists(WORK_ROOT):
-        shutil.rmtree(WORK_ROOT)
+    safe_rmtree(WORK_ROOT)
 
     out_csv = os.path.join(RESULTS_DIR, "month2_active_learning_results.csv")
     pd.DataFrame(all_rows).to_csv(out_csv, index=False)
