@@ -35,3 +35,6 @@ An active learning framework built on top of **PatchCore** (`wide_resnet50_2`) t
 ### 1. Install Dependencies
 ```bash
 pip install torch torchvision anomalib opencv-python scikit-learn pandas numpy matplotlib
+
+# 5. Etkileşimli web arayüzünü başlatma
+streamlit run src/app.py
