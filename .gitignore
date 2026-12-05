@@ -1,0 +1,19 @@
+# Python & Sanal Ortam
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Veri Setleri, Model Ağırlıkları ve Log Klasörleri
+data/
+results/live_demo/
+results/al_logs/
+results/*/
+*.ckpt
+*.pt
+*.pth
+
+# İşletim Sistemi ve IDE Dosyaları
+.vscode/
+.DS_Store
+Thumbs.db

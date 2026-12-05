@@ -1,0 +1,4 @@
+Category,Clean_Image_AUROC (%),Clean_Pixel_AUROC (%),Varied_Image_AUROC (%),Varied_Pixel_AUROC (%),Image_AUROC_Drop (%)
+bottle,100.0,98.56,98.97,97.94,1.03
+metal_nut,99.71,98.68,99.61,97.62,0.1
+capsule,99.12,99.0,74.79,88.74,24.33
